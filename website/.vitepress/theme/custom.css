@@ -155,8 +155,11 @@ body {
   color: var(--veysh-accent) !important;
 }
 
-/* Quick visible navigation strip on Home (always visible on mobile & tablet, compact on desktop) */
+/* Quick visible navigation strip on Home (swipeable on mobile, wrapped/centered on desktop) */
 .veysh-quick-nav {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
   background-color: var(--veysh-surface-alt);
   border-bottom: 1px solid var(--veysh-border);
   width: 100%;
@@ -165,31 +168,46 @@ body {
 .veysh-quick-nav-inner {
   max-width: 1152px;
   margin: 0 auto;
-  padding: 0.5rem 1.25rem;
+  padding: 0.55rem 1rem;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.veysh-quick-nav-inner::-webkit-scrollbar {
+  display: none;
 }
 
 .veysh-quick-link {
   flex: 0 0 auto;
-  padding: 0.38rem 0.72rem;
-  border-radius: 6px;
+  scroll-snap-align: start;
+  padding: 0.42rem 0.8rem;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--veysh-border);
+  background-color: var(--veysh-surface);
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--veysh-ink);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .veysh-quick-link:hover,
 .veysh-quick-link:focus-visible {
   background-color: var(--vp-c-brand-soft);
+  border-color: var(--veysh-accent);
   color: var(--veysh-accent);
 }
 
@@ -198,20 +216,30 @@ body {
   outline-offset: 1px;
 }
 
-/* Desktop already displays full top navbar links; keep Home quick strip ultra-clean */
+@media (min-width: 960px) {
+  /* Account for VitePress fixed top navbar on desktop so HomeQuickNav sits cleanly below it */
+  .VPContent.is-home {
+    padding-top: var(--vp-nav-height, 64px) !important;
+  }
+}
+
+/* Desktop centers the quick-nav links cleanly */
 @media (min-width: 768px) {
   .veysh-quick-nav-inner {
     justify-content: center;
     flex-wrap: wrap;
-    padding: 0.55rem 1.5rem;
-    gap: 0.4rem;
+    padding: 0.6rem 1.5rem;
+    gap: 0.45rem;
   }
 }
 
-/* Home hero typography: solid ink, clean clamped sizes with zero overflow */
+/* Home hero typography: cancel VitePress negative margin-top so Hero never overlaps QuickNav */
 .VPHero {
-  padding-top: 2rem !important;
+  margin-top: 0 !important;
+  padding-top: 2.25rem !important;
   padding-bottom: 2rem !important;
+  position: relative;
+  z-index: 1;
 }
 
 .VPHero .container {
