@@ -1,3 +1,4 @@
-/target/
-*.tmp
-.DS_Store
+/target
+/website/node_modules
+/website/.vitepress/dist
+/website/.vitepress/cache

@@ -1,0 +1,380 @@
+/* Veysh Documentation Design Tokens (derived from assets/logo.ansi) */
+:root {
+  --veysh-canvas: #f7f8fa;
+  --veysh-surface: #ffffff;
+  --veysh-surface-alt: #eff1f5;
+  --veysh-ink: #181b1f;
+  --veysh-muted: #4e5663;
+  --veysh-border: #d9dee6;
+  --veysh-slate: #58606d;
+  --veysh-accent: #a85d00;
+  --veysh-accent-hover: #8a4c00;
+  --veysh-cursor: #ed970f;
+  --veysh-term-bg: #14171c;
+  --veysh-term-bar: #1d2128;
+  --veysh-term-fg: #e7ebf0;
+  --veysh-term-dim: #8b95a5;
+  --veysh-term-ok: #5bc27e;
+  --veysh-term-accent: #f2a62b;
+
+  --vp-font-family-base: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --vp-c-bg: var(--veysh-canvas);
+  --vp-c-bg-alt: var(--veysh-surface-alt);
+  --vp-c-bg-soft: var(--veysh-surface);
+  --vp-c-bg-elv: var(--veysh-surface);
+  --vp-c-text-1: var(--veysh-ink);
+  --vp-c-text-2: var(--veysh-muted);
+  --vp-c-divider: var(--veysh-border);
+  --vp-c-border: var(--veysh-border);
+
+  --vp-c-brand-1: var(--veysh-accent);
+  --vp-c-brand-2: var(--veysh-accent-hover);
+  --vp-c-brand-3: var(--veysh-cursor);
+  --vp-c-brand-soft: rgba(237, 151, 15, 0.12);
+
+  --vp-button-brand-bg: #181b1f;
+  --vp-button-brand-text: #f7f8fa;
+  --vp-button-brand-border: #181b1f;
+  --vp-button-brand-hover-bg: #2a2f37;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-border: #2a2f37;
+  --vp-button-alt-bg: var(--veysh-surface);
+  --vp-button-alt-text: var(--veysh-ink);
+  --vp-button-alt-border: var(--veysh-border);
+  --vp-button-alt-hover-bg: var(--veysh-surface-alt);
+}
+
+.dark {
+  --veysh-canvas: #0f1216;
+  --veysh-surface: #161a20;
+  --veysh-surface-alt: #1b2028;
+  --veysh-ink: #f1f3f6;
+  --veysh-muted: #98a2b3;
+  --veysh-border: #272d36;
+  --veysh-accent: #f2a62b;
+  --veysh-accent-hover: #f7bc59;
+
+  --vp-c-bg: var(--veysh-canvas);
+  --vp-c-bg-alt: var(--veysh-surface-alt);
+  --vp-c-bg-soft: var(--veysh-surface);
+  --vp-c-bg-elv: var(--veysh-surface);
+  --vp-c-text-1: var(--veysh-ink);
+  --vp-c-text-2: var(--veysh-muted);
+  --vp-c-divider: var(--veysh-border);
+  --vp-c-border: var(--veysh-border);
+  --vp-c-brand-soft: rgba(242, 166, 43, 0.14);
+
+  --vp-button-brand-bg: #f2a62b;
+  --vp-button-brand-text: #14171c;
+  --vp-button-brand-border: #f2a62b;
+  --vp-button-brand-hover-bg: #f7bc59;
+  --vp-button-brand-hover-text: #14171c;
+  --vp-button-brand-hover-border: #f7bc59;
+  --vp-button-alt-bg: var(--veysh-surface);
+  --vp-button-alt-text: var(--veysh-ink);
+  --vp-button-alt-border: var(--veysh-border);
+}
+
+/* Home hero typography: solid ink, no gradient text */
+.VPHero .name .clip {
+  background: none;
+  -webkit-text-fill-color: var(--veysh-ink);
+  color: var(--veysh-ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.VPHero .text {
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.veysh-home-terminal-slot {
+  max-width: 1152px;
+  margin: 0 auto 3.5rem;
+  padding: 0 1.5rem;
+}
+
+/* Custom Terminal Hero component */
+.veysh-term {
+  background: var(--veysh-term-bg);
+  color: var(--veysh-term-fg);
+  border: 1px solid #2b313c;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--vp-font-family-mono);
+}
+
+.veysh-term-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--veysh-term-bar);
+  border-bottom: 1px solid #2b313c;
+}
+
+.veysh-term-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.veysh-term-tab {
+  appearance: none;
+  background: transparent;
+  color: var(--veysh-term-dim);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--vp-font-family-base);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.veysh-term-tab:hover {
+  color: var(--veysh-term-fg);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.veysh-term-tab.active {
+  color: #14171c;
+  background: var(--veysh-term-accent);
+  border-color: var(--veysh-term-accent);
+  font-weight: 600;
+}
+
+.veysh-term-tab:focus-visible,
+.veysh-term-copy:focus-visible {
+  outline: 2px solid var(--veysh-term-accent);
+  outline-offset: 2px;
+}
+
+.veysh-term-copy {
+  appearance: none;
+  background: transparent;
+  color: var(--veysh-term-dim);
+  border: 1px solid #353c49;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--vp-font-family-base);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.veysh-term-copy:hover {
+  color: var(--veysh-term-fg);
+  border-color: var(--veysh-term-accent);
+}
+
+.veysh-term-body {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.veysh-term-body .p-brand {
+  color: #6bcce0;
+  font-weight: 600;
+}
+
+.veysh-term-body .p-path {
+  color: #8ab4f8;
+}
+
+.veysh-term-body .p-arrow {
+  color: var(--veysh-term-accent);
+  font-weight: 600;
+}
+
+.veysh-term-body .p-out {
+  color: #b8c2d1;
+}
+
+.veysh-term-body .p-ok {
+  color: var(--veysh-term-ok);
+}
+
+.veysh-term-body .p-comment {
+  color: #7c8798;
+}
+
+/* Home editorial sections */
+.veysh-home-wrap {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.veysh-beta-note {
+  border: 1px solid var(--veysh-border);
+  border-left: 3px solid var(--veysh-accent);
+  background: var(--veysh-surface);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 2.75rem;
+  font-size: 0.93rem;
+  color: var(--veysh-muted);
+}
+
+.veysh-beta-note strong {
+  color: var(--veysh-ink);
+}
+
+.veysh-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 3rem;
+  margin-bottom: 3rem;
+}
+
+.veysh-home-grid h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--veysh-border);
+  color: var(--veysh-ink);
+}
+
+.veysh-home-grid p {
+  margin: 0 0 0.65rem;
+  line-height: 1.65;
+  color: var(--veysh-muted);
+  font-size: 0.95rem;
+}
+
+.veysh-bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.veysh-bench-table th,
+.veysh-bench-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--veysh-border);
+  text-align: left;
+}
+
+.veysh-bench-table td.num,
+.veysh-bench-table th.num {
+  text-align: right;
+  font-family: var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.veysh-bench-table tr.win td.veysh-val {
+  color: var(--veysh-accent);
+  font-weight: 600;
+}
+
+.veysh-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.veysh-cta-row a {
+  color: var(--veysh-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.veysh-cta-row a:hover {
+  border-bottom-color: var(--veysh-accent);
+}
+
+.veysh-wordmark-banner {
+  display: block;
+  max-width: 560px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 2.25rem;
+}
+
+/* Footer with theme-aware Kershell logo */
+.veysh-footer {
+  border-top: 1px solid var(--veysh-border);
+  padding: 2rem 1.5rem 2.5rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--veysh-muted);
+}
+
+.veysh-footer-meta {
+  margin-bottom: 0.9rem;
+}
+
+.veysh-footer-meta a {
+  color: var(--veysh-ink);
+  text-decoration: none;
+}
+
+.veysh-footer-meta a:hover {
+  color: var(--veysh-accent);
+}
+
+.veysh-footer-by {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 0.45rem;
+  color: var(--veysh-muted);
+}
+
+.veysh-footer-logo {
+  display: inline-block;
+}
+
+.veysh-footer-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.veysh-logo-dark {
+  display: none !important;
+}
+
+.dark .veysh-logo-light {
+  display: none !important;
+}
+
+.dark .veysh-logo-dark {
+  display: block !important;
+}
+
+@media (max-width: 760px) {
+  .veysh-home-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .veysh-term-body {
+    font-size: 0.78rem;
+    padding: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

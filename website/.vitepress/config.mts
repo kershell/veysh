@@ -1,0 +1,128 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  title: 'Veysh',
+  description:
+    'One shell. One workspace. Every OS. Fast, secure, English-like native shell in pure Rust for Windows, Linux, macOS, and Termux.',
+  base: '/veysh/',
+  lang: 'en-US',
+  cleanUrls: true,
+  lastUpdated: true,
+  appearance: true,
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/png', href: '/veysh/assets/veysh-symbol.png' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+      },
+    ],
+    ['meta', { name: 'theme-color', content: '#181b1f' }],
+  ],
+
+  markdown: {
+    lineNumbers: false,
+    theme: {
+      light: 'github-light',
+      dark: 'github-dark-dimmed',
+    },
+  },
+
+  themeConfig: {
+    logo: { src: '/assets/veysh-symbol.png', alt: 'Veysh' },
+    siteTitle: 'Veysh',
+
+    nav: [
+      { text: 'Guide', link: '/guide/installation', activeMatch: '^/guide/' },
+      { text: 'Commands', link: '/guide/commands' },
+      { text: 'Learn Veysh', link: '/learn/', activeMatch: '^/learn/' },
+      { text: 'Benchmarks', link: '/guide/performance' },
+      { text: 'Releases', link: 'https://github.com/kershell/veysh/releases' },
+    ],
+
+    search: {
+      provider: 'local',
+      options: {
+        detailedView: true,
+      },
+    },
+
+    sidebar: {
+      '/guide/': [
+        {
+          text: 'Start Here',
+          items: [
+            { text: 'Installation', link: '/guide/installation' },
+            { text: 'Getting Started', link: '/guide/getting-started' },
+            { text: 'Developer Workflows', link: '/guide/workflows' },
+          ],
+        },
+        {
+          text: 'Reference',
+          items: [
+            { text: 'Complete Command Reference', link: '/guide/commands' },
+            { text: 'Language Specification', link: '/guide/language' },
+            { text: 'Universal Workspace', link: '/guide/workspace' },
+            { text: 'Migration Guide', link: '/guide/migration' },
+          ],
+        },
+        {
+          text: 'Engineering',
+          items: [
+            { text: 'Security', link: '/guide/security' },
+            { text: 'Performance & Benchmarks', link: '/guide/performance' },
+            { text: 'Architecture', link: '/guide/architecture' },
+          ],
+        },
+        {
+          text: 'Project',
+          items: [
+            { text: 'Contributing', link: '/guide/contributing' },
+            { text: 'FAQ & Troubleshooting', link: '/guide/troubleshooting' },
+            { text: 'Roadmap', link: '/guide/roadmap' },
+          ],
+        },
+      ],
+      '/learn/': [
+        {
+          text: 'Learn Veysh Mini-Course',
+          items: [
+            { text: 'Course Overview', link: '/learn/' },
+            { text: 'Lesson 1: First Command', link: '/learn/lesson-1' },
+            { text: 'Lesson 2: Variables & Types', link: '/learn/lesson-2' },
+            { text: 'Lesson 3: Arithmetic & Operators', link: '/learn/lesson-3' },
+            { text: 'Lesson 4: Conditions & Loops', link: '/learn/lesson-4' },
+            { text: 'Lesson 5: Functions & Scripts', link: '/learn/lesson-5' },
+            { text: 'Lesson 6: File Automation', link: '/learn/lesson-6' },
+            { text: 'Lesson 7: Pipelines, Run & Env', link: '/learn/lesson-7' },
+            { text: 'Lesson 8: Universal Workspace', link: '/learn/lesson-8' },
+            { text: 'Capstone Project', link: '/learn/capstone' },
+          ],
+        },
+      ],
+    },
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/kershell/veysh' },
+    ],
+
+    editLink: {
+      pattern: 'https://github.com/kershell/veysh/edit/main/website/:path',
+      text: 'Edit this page on GitHub',
+    },
+
+    docFooter: {
+      prev: 'Previous',
+      next: 'Next',
+    },
+
+    outline: {
+      level: [2, 3],
+      label: 'On this page',
+    },
+  },
+})
