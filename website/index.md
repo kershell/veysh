@@ -53,6 +53,7 @@ hero:
     <section>
       <h2>Measured performance (Termux aarch64)</h2>
       <p>Real median timings recorded with <code>benchmarks/bench.py</code> against GNU Bash 5.3.20 on Android 13 (<code>v0.3.0</code> binary, 2.20 MiB). Nushell and desktop OSes are not yet measured.</p>
+      <div class="veysh-table-scroll">
       <table class="veysh-bench-table">
         <thead>
           <tr>
@@ -89,6 +90,7 @@ hero:
           </tr>
         </tbody>
       </table>
+      </div>
       <div class="veysh-cta-row">
         <a href="/veysh/guide/performance">Methodology and caveats</a>
       </div>

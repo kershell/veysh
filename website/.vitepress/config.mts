@@ -22,6 +22,7 @@ export default defineConfig({
       },
     ],
     ['meta', { name: 'theme-color', content: '#181b1f' }],
+    ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
   ],
 
   markdown: {
@@ -37,10 +38,41 @@ export default defineConfig({
     siteTitle: 'Veysh',
 
     nav: [
-      { text: 'Guide', link: '/guide/installation', activeMatch: '^/guide/' },
+      {
+        text: 'Guide',
+        activeMatch: '^/guide/',
+        items: [
+          { text: 'Installation', link: '/guide/installation' },
+          { text: 'Getting Started', link: '/guide/getting-started' },
+          { text: 'Language Specification', link: '/guide/language' },
+          { text: 'Universal Workspace', link: '/guide/workspace' },
+          { text: 'Developer Workflows', link: '/guide/workflows' },
+          { text: 'Migration Guide', link: '/guide/migration' },
+          { text: 'Architecture', link: '/guide/architecture' },
+          { text: 'Contributing', link: '/guide/contributing' },
+          { text: 'FAQ & Troubleshooting', link: '/guide/troubleshooting' },
+          { text: 'Roadmap', link: '/guide/roadmap' },
+        ],
+      },
       { text: 'Commands', link: '/guide/commands' },
-      { text: 'Learn Veysh', link: '/learn/', activeMatch: '^/learn/' },
+      {
+        text: 'Learn Veysh',
+        activeMatch: '^/learn/',
+        items: [
+          { text: 'Course Overview', link: '/learn/' },
+          { text: 'Lesson 1: First Command', link: '/learn/lesson-1' },
+          { text: 'Lesson 2: Variables & Types', link: '/learn/lesson-2' },
+          { text: 'Lesson 3: Arithmetic & Operators', link: '/learn/lesson-3' },
+          { text: 'Lesson 4: Conditions & Loops', link: '/learn/lesson-4' },
+          { text: 'Lesson 5: Functions & Scripts', link: '/learn/lesson-5' },
+          { text: 'Lesson 6: File Automation', link: '/learn/lesson-6' },
+          { text: 'Lesson 7: Pipelines, Run & Env', link: '/learn/lesson-7' },
+          { text: 'Lesson 8: Universal Workspace', link: '/learn/lesson-8' },
+          { text: 'Capstone Project', link: '/learn/capstone' },
+        ],
+      },
       { text: 'Benchmarks', link: '/guide/performance' },
+      { text: 'Security', link: '/guide/security' },
       { text: 'Releases', link: 'https://github.com/kershell/veysh/releases' },
     ],
 
