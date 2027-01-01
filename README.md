@@ -180,4 +180,17 @@ Everyone is welcome to contribute to Veysh!
 
 ## License
 
-Veysh is released under the [MIT License](LICENSE). Copyright (c) 2027 Kershell.
+Veysh is released under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  <sub>by</sub><br>
+  <a href="https://github.com/kershell">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/kershell-logo-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/kershell-logo.png">
+      <img src="assets/kershell-logo.png" alt="Kershell" width="180">
+    </picture>
+  </a>
+</p>
