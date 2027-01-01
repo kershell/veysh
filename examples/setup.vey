@@ -1,0 +1,6 @@
+# Safe sample; creates a folder in the current directory.
+say "Hello from Veysh"
+create folder Projects
+enter Projects
+show location
+list files

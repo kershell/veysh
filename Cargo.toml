@@ -1,0 +1,14 @@
+[package]
+name = "veysh"
+version = "0.4.0-beta.1"
+edition = "2021"
+rust-version = "1.81"
+license = "MIT"
+description = "A fast, secure, English-like native shell for Windows, Linux, macOS and Termux"
+repository = "https://github.com/kershell/veysh"
+readme = "README.md"
+keywords = ["shell", "cli", "cross-platform", "workspace", "rust"]
+categories = ["command-line-utilities"]
+publish = false
+
+[dependencies]

@@ -1,0 +1,32 @@
+# Self-hosted Universal Workspace manifest for Veysh itself.
+# Preview: veysh setup
+# Check:   veysh doctor
+# Tasks:   veysh tasks  |  veysh task verify --preview
+
+[workspace]
+name = "veysh"
+description = "Cross-platform native shell and workspace tool"
+folders = ["src", "tests", "examples", "docs", "scripts", "benchmarks"]
+
+[env]
+VEYSH_WORKSPACE = "veysh"
+
+[tools]
+git = ">=2.20"
+rust = { min = "1.81", package = "rust", command = "rustc", args = ["--version"] }
+python = { min = "3.8", package = "python", optional = true }
+
+[tasks.check-files]
+description = "List project source files"
+commands = [
+    "list files in src",
+    "list files in tests",
+]
+
+[tasks.verify]
+description = "Inspect workspace health after listing files"
+depends_on = ["check-files"]
+commands = [
+    "print env \"VEYSH_WORKSPACE\"",
+    "doctor",
+]

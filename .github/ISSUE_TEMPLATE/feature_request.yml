@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a new command, language feature, installer improvement, or workflow enhancement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What workflow or pain point would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed syntax or behavior
+      placeholder: |
+        Example Veysh command or manifest syntax...
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Relevant platforms
+      options:
+        - label: Linux
+        - label: Windows
+        - label: macOS
+        - label: Termux (Android)
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / extra context

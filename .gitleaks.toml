@@ -1,0 +1,12 @@
+title = "Veysh Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore build outputs and generated fuzz corpora only."
+paths = [
+    '''(^|/)target/''',
+    '''(^|/)fuzz/corpus/''',
+    '''(^|/)fuzz/artifacts/''',
+]

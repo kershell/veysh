@@ -1,0 +1,14 @@
+# Reusable helper functions loaded by project setup scripts.
+
+fn section(title)
+    say ""
+    say "=== $title ==="
+end
+
+fn check_tool(name)
+    if tool name is installed
+        say "[OK] $name is available"
+    else
+        say "[MISSING] $name — run: install $name"
+    end
+end

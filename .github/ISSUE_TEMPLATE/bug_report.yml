@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a crash, incorrect behavior, or cross-platform issue in Veysh.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For security vulnerabilities, please use [private vulnerability reporting](https://github.com/kershell/veysh/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Veysh version
+      description: Output of `veysh --version`
+      placeholder: veysh 0.4.0-beta.1 (linux/x86_64)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Termux (Android)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal emulator & size (if UI-related)
+      placeholder: e.g. Termux 0.118.3 (40x24), Windows Terminal, iTerm2
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal command or `.vey` script that triggers the issue
+      placeholder: |
+        1. Run `veysh ...`
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output or logs
+      render: text

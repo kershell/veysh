@@ -1,0 +1,29 @@
+# Safe, read-only project check script demonstrating Veysh v0.2.0 features.
+# Run with: veysh examples/project_bootstrap.vey
+# Check syntax only: veysh --check examples/project_bootstrap.vey
+
+load "examples/helpers.vey"
+
+set developer to "Junaid"
+set tools to ["git", "python", "nodejs"]
+
+section("Environment")
+say "Hello, $developer! Running on $os ($arch)"
+print "Location:", location
+
+section("Toolchain Check")
+for t in tools
+    check_tool(t)
+end
+
+if python is missing
+    say "Previewing Python install plan (safe, does not modify your system):"
+    install python
+end
+
+section("Rust Sources")
+set rs_files to files in "src" ending with ".rs"
+print "Found", length of rs_files, "Rust source file(s):"
+for f in rs_files
+    print " -", f
+end

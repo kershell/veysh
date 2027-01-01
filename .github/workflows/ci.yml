@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup update stable
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo build --release
+      - run: cargo run -- --check examples/setup.vey
+      - run: cargo run -- --check examples/project_bootstrap.vey
+      - run: cargo run -- task verify --preview
+      - name: Test installer, launch, update, and uninstall (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          set -eu
+          WORK="$(mktemp -d "${RUNNER_TEMP:-/tmp}/veysh-inst-ci.XXXXXX")"
+          trap 'rm -rf "$WORK"' EXIT
+          sh scripts/install.sh --print-target
+          INFO="$(sh scripts/install.sh --print-target)"
+          TARGET="$(printf '%s\n' "$INFO" | sed -n 's/.*target=\([^ ]*\).*/\1/p')"
+          PKG="veysh-ci-${TARGET}"
+          mkdir -p "$WORK/stage/$PKG" "$WORK/dist" "$WORK/home" "$WORK/prefix"
+          cp target/release/veysh "$WORK/stage/$PKG/veysh"
+          tar -C "$WORK/stage" -czf "$WORK/dist/${PKG}.tar.gz" "$PKG"
+          if command -v sha256sum >/dev/null 2>&1; then
+            (cd "$WORK/dist" && sha256sum "${PKG}.tar.gz" > "${PKG}.tar.gz.sha256")
+          else
+            (cd "$WORK/dist" && shasum -a 256 "${PKG}.tar.gz" > "${PKG}.tar.gz.sha256")
+          fi
+          printf '# existing user config\nexport TEST_KEEP_ME=1\n' > "$WORK/home/.bashrc"
+          printf '# existing user config\nexport TEST_KEEP_ME=1\n' > "$WORK/home/.bash_profile"
+          printf '# existing user config\nexport TEST_KEEP_ME=1\n' > "$WORK/home/.zshrc"
+          # Reject tampered SHA-256
+          BAD_SUM="0000000000000000000000000000000000000000000000000000000000000000"
+          if HOME="$WORK/home" sh scripts/install.sh --archive "$WORK/dist/${PKG}.tar.gz" --sha256 "$BAD_SUM" --prefix "$WORK/prefix" --no-modify-path; then
+            echo "ERROR: bad checksum was accepted" >&2
+            exit 1
+          fi
+          # Install via --release-dir with safe PATH setup
+          HOME="$WORK/home" sh scripts/install.sh --release-dir "$WORK/dist" --prefix "$WORK/prefix"
+          # Launch from an unrelated directory via PATH
+          (cd "$WORK" && PATH="$WORK/prefix/bin:$PATH" veysh --version && [ "$(PATH="$WORK/prefix/bin:$PATH" veysh -c 'say ci-install-ok')" = "ci-install-ok" ])
+          # Re-run install (update) and verify idempotency (no duplicate PATH blocks)
+          HOME="$WORK/home" sh scripts/install.sh --release-dir "$WORK/dist" --prefix "$WORK/prefix"
+          ADDED_TOTAL=0
+          for rc in "$WORK/home/.bashrc" "$WORK/home/.bash_profile" "$WORK/home/.zshrc" "$WORK/home/.profile"; do
+            [ -f "$rc" ] || continue
+            count="$(grep -c '>>> veysh path >>>' "$rc" || true)"
+            [ "$count" -le 1 ]
+            ADDED_TOTAL=$((ADDED_TOTAL + count))
+          done
+          [ "$ADDED_TOTAL" -eq 1 ]
+          grep -q 'TEST_KEEP_ME=1' "$WORK/home/.bashrc"
+          grep -q 'TEST_KEEP_ME=1' "$WORK/home/.bash_profile"
+          grep -q 'TEST_KEEP_ME=1' "$WORK/home/.zshrc"
+          # Uninstall cleanly and verify existing rc lines remain intact
+          HOME="$WORK/home" sh scripts/install.sh --uninstall --prefix "$WORK/prefix"
+          [ ! -e "$WORK/prefix/bin/veysh" ]
+          for rc in "$WORK/home/.bashrc" "$WORK/home/.bash_profile" "$WORK/home/.zshrc" "$WORK/home/.profile"; do
+            [ -f "$rc" ] || continue
+            ! grep -q '>>> veysh path >>>' "$rc"
+          done
+          grep -q 'TEST_KEEP_ME=1' "$WORK/home/.bashrc"
+          grep -q 'TEST_KEEP_ME=1' "$WORK/home/.bash_profile"
+          grep -q 'TEST_KEEP_ME=1' "$WORK/home/.zshrc"
+      - name: Test installer, launch, update, and uninstall (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $work = Join-Path $env:RUNNER_TEMP ("veysh-inst-ci-" + [guid]::NewGuid().ToString("N"))
+          $stage = Join-Path $work "stage\veysh-ci"
+          $dist = Join-Path $work "dist"
+          $instDir = Join-Path $work "veysh\bin"
+          New-Item -ItemType Directory -Force -Path $stage, $dist | Out-Null
+          try {
+            $info = & .\scripts\install.ps1 -PrintTarget
+            Write-Output $info
+            $target = ($info -split '\s+' | Where-Object { $_ -like 'target=*' }).Substring(7)
+            $pkg = "veysh-ci-$target"
+            Copy-Item target\release\veysh.exe (Join-Path $stage "veysh.exe")
+            $zip = Join-Path $dist "$pkg.zip"
+            Compress-Archive -Path $stage -DestinationPath $zip
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
+            "$hash  $pkg.zip" | Set-Content -Encoding ascii "$zip.sha256"
+            # Snapshot original User PATH
+            $origPath = [Environment]::GetEnvironmentVariable("Path", "User")
+            # Reject tampered checksum
+            $badFailed = $false
+            try {
+              & .\scripts\install.ps1 -Archive $zip -Sha256 ("0" * 64) -InstallDir $instDir -NoModifyPath
+            } catch {
+              $badFailed = $true
+            }
+            if (-not $badFailed) { throw "ERROR: bad checksum was accepted" }
+            # Install via -ReleaseDir (adds to User PATH safely)
+            & .\scripts\install.ps1 -ReleaseDir $dist -InstallDir $instDir
+            # Launch from unrelated directory
+            Push-Location $work
+            try {
+              $out = & veysh -c "say ci-install-ok"
+              if ($out.Trim() -ne "ci-install-ok") { throw "Unexpected output: $out" }
+            } finally {
+              Pop-Location
+            }
+            # Update idempotency: no duplicate User PATH entries
+            & .\scripts\install.ps1 -ReleaseDir $dist -InstallDir $instDir
+            $afterUpdate = ([Environment]::GetEnvironmentVariable("Path", "User") -split ';') | Where-Object { $_ -eq $instDir }
+            if (@($afterUpdate).Count -ne 1) { throw "Duplicate or missing User PATH entry: $($afterUpdate.Count)" }
+            # Clean uninstall removes binary and only our PATH entry, preserving all prior entries
+            & .\scripts\install.ps1 -Uninstall -InstallDir $instDir
+            if (Test-Path -LiteralPath (Join-Path $instDir "veysh.exe")) { throw "veysh.exe was not removed" }
+            $afterRaw = [Environment]::GetEnvironmentVariable("Path", "User")
+            $afterParts = @()
+            if (-not [string]::IsNullOrWhiteSpace($afterRaw)) {
+              $afterParts = ($afterRaw -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+            }
+            if ($afterParts -contains $instDir) { throw "InstallDir still present in User PATH after uninstall" }
+            if (-not [string]::IsNullOrWhiteSpace($origPath)) {
+              foreach ($origEntry in (($origPath -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })) {
+                if ($afterParts -notcontains $origEntry.Trim()) {
+                  throw "Prior User PATH entry lost: $origEntry"
+                }
+              }
+            }
+          } finally {
+            if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+          }

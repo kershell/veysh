@@ -1,0 +1,173 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cargo-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TOOL_VER: "v0.23.0"
+      TOOL_SHA256: "4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified cargo-audit
+        run: |
+          set -euo pipefail
+          URL="https://github.com/rustsec/rustsec/releases/download/cargo-audit/${TOOL_VER}/cargo-audit-x86_64-unknown-linux-musl-${TOOL_VER}.tgz"
+          curl --fail --location --proto '=https' --tlsv1.2 -sS -o /tmp/cargo-audit.tgz -- "$URL"
+          echo "${TOOL_SHA256}  /tmp/cargo-audit.tgz" | sha256sum -c -
+          tar -xzf /tmp/cargo-audit.tgz -C /tmp
+          install -m 0755 /tmp/cargo-audit-x86_64-unknown-linux-musl-${TOOL_VER}/cargo-audit "$HOME/.cargo/bin/cargo-audit"
+      - name: Run cargo-audit (RustSec advisory DB)
+        run: cargo audit --deny warnings
+
+  cargo-deny:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TOOL_VER: "0.22.3"
+      TOOL_SHA256: "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified cargo-deny
+        run: |
+          set -euo pipefail
+          URL="https://github.com/EmbarkStudios/cargo-deny/releases/download/${TOOL_VER}/cargo-deny-${TOOL_VER}-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 -sS -o /tmp/cargo-deny.tar.gz -- "$URL"
+          echo "${TOOL_SHA256}  /tmp/cargo-deny.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/cargo-deny.tar.gz -C /tmp
+          install -m 0755 "/tmp/cargo-deny-${TOOL_VER}-x86_64-unknown-linux-musl/cargo-deny" "$HOME/.cargo/bin/cargo-deny"
+      - name: Run cargo-deny policy checks
+        run: cargo deny check advisories licenses bans sources
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TOOL_VER: "8.30.1"
+      TOOL_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install verified gitleaks
+        run: |
+          set -euo pipefail
+          URL="https://github.com/gitleaks/gitleaks/releases/download/v${TOOL_VER}/gitleaks_${TOOL_VER}_linux_x64.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 -sS -o /tmp/gitleaks.tar.gz -- "$URL"
+          echo "${TOOL_SHA256}  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+      - name: Scan git history for secrets (redacted)
+        run: gitleaks git --redact --config .gitleaks.toml --verbose .
+
+  zizmor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TOOL_VER: "v1.34.0"
+      TOOL_SHA256: "00033f081cb32597a3b65c1eb127d463fa2ea3a568ff3f0c0a0b7eeb4c0fed50"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified zizmor
+        run: |
+          set -euo pipefail
+          URL="https://github.com/zizmorcore/zizmor/releases/download/${TOOL_VER}/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 -sS -o /tmp/zizmor.tar.gz -- "$URL"
+          echo "${TOOL_SHA256}  /tmp/zizmor.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/zizmor.tar.gz -C /tmp
+          install -m 0755 /tmp/zizmor /usr/local/bin/zizmor
+      - name: Audit GitHub Actions workflows
+        run: zizmor --offline --min-severity low .github/workflows
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TOOL_VER: "v0.12.0"
+      TOOL_SHA256: "11b3672390576d2dc9d7172d52d51a90f917100b07e0f840a1a96bcc6bc9294e"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified shellcheck
+        run: |
+          set -euo pipefail
+          URL="https://github.com/koalaman/shellcheck/releases/download/${TOOL_VER}/shellcheck-${TOOL_VER}.linux.x86_64.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 -sS -o /tmp/shellcheck.tar.gz -- "$URL"
+          echo "${TOOL_SHA256}  /tmp/shellcheck.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/shellcheck.tar.gz -C /tmp
+          install -m 0755 "/tmp/shellcheck-${TOOL_VER}/shellcheck" /usr/local/bin/shellcheck
+      - name: Analyze POSIX shell scripts
+        run: shellcheck --severity=style scripts/install.sh
+
+  psscriptanalyzer:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned PSScriptAnalyzer and analyze installer
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+          $findings = Invoke-ScriptAnalyzer -Path scripts/install.ps1 -Severity Error,Warning
+          if ($findings) {
+            $findings | Format-Table -AutoSize
+            exit 1
+          }
+          Write-Host "PSScriptAnalyzer: no Error/Warning findings."
+
+  cargo-fuzz:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TOOL_VER: "0.13.2"
+      TOOL_SHA256: "b5b704018b63e0f151c17a057ac53b5111e1db545d1b9f72fee79f08a545931c"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install nightly toolchain for libFuzzer
+        run: rustup toolchain install nightly --profile minimal
+      - name: Install verified cargo-fuzz
+        run: |
+          set -euo pipefail
+          URL="https://github.com/rust-fuzz/cargo-fuzz/releases/download/${TOOL_VER}/cargo-fuzz-${TOOL_VER}-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 -sS -o /tmp/cargo-fuzz.tar.gz -- "$URL"
+          echo "${TOOL_SHA256}  /tmp/cargo-fuzz.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/cargo-fuzz.tar.gz -C /tmp
+          install -m 0755 /tmp/cargo-fuzz "$HOME/.cargo/bin/cargo-fuzz"
+      - name: Run fuzz smoke campaign (15s per target)
+        run: |
+          set -euo pipefail
+          for target in lexer_parser toml_manifest archive_parsers url_and_version; do
+            echo "=== Fuzzing ${target} ==="
+            cargo +nightly fuzz run "$target" --target x86_64-unknown-linux-gnu -- -max_total_time=15 -rss_limit_mb=2048
+          done
