@@ -4,24 +4,9 @@ import { withBase } from 'vitepress'
 
 <template>
   <div class="veysh-home-wrap">
-    <img
-      class="veysh-wordmark-banner veysh-logo-light"
-      :src="withBase('/assets/veysh-wordmark.png')"
-      alt="Veysh: One shell. Every OS."
-      width="560"
-      height="187"
-    />
-    <img
-      class="veysh-wordmark-banner veysh-logo-dark"
-      :src="withBase('/assets/veysh-wordmark-dark.png')"
-      alt="Veysh: One shell. Every OS."
-      width="560"
-      height="187"
-    />
-
     <div class="veysh-beta-note">
-      <strong>Public Beta (<code>v0.4.0-beta.1</code>):</strong> Veysh is actively developed under
-      the MIT License and is <strong>not</strong> yet 1.0 production-ready. It is a portable command
+      <strong>Public Beta (<code>v0.4.0-beta.1</code>):</strong> Actively developed under the MIT
+      License and <strong>not</strong> yet 1.0 production-ready. Veysh is a portable command
       interpreter and workspace manager, not a kernel, full Bash clone, or OS sandbox.
     </div>
 
@@ -122,7 +107,7 @@ import { withBase } from 'vitepress'
         </p>
         <div class="veysh-cta-row">
           <a :href="withBase('/learn/')">Start Lesson 1</a>
-          <a :href="withBase('/guide/migration')">Migration guide</a>
+          <a :href="withBase('/playground')">Try in Playground</a>
         </div>
       </section>
     </div>

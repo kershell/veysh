@@ -2,16 +2,14 @@
 import { withBase } from 'vitepress'
 
 const links = [
+  { label: 'Playground', href: '/playground', external: false },
   { label: 'Install', href: '/guide/installation', external: false },
-  { label: 'Start', href: '/guide/getting-started', external: false },
   { label: 'Commands', href: '/guide/commands', external: false },
   { label: 'Language', href: '/guide/language', external: false },
   { label: 'Workspace', href: '/guide/workspace', external: false },
   { label: 'Learn Veysh', href: '/learn/', external: false },
-  { label: 'Migration', href: '/guide/migration', external: false },
   { label: 'Benchmarks', href: '/guide/performance', external: false },
   { label: 'Security', href: '/guide/security', external: false },
-  { label: 'Releases', href: 'https://github.com/kershell/veysh/releases', external: true },
 ]
 </script>
 

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "website/**"
+      - "playground-wasm/**"
+      - "src/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -22,21 +24,31 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    defaults:
-      run:
-        working-directory: website
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install Rust wasm32 target
+        run: |
+          rustup update stable
+          rustup target add wasm32-unknown-unknown
+      - name: Test and build Veysh WebAssembly playground engine
+        run: |
+          cargo test --manifest-path playground-wasm/Cargo.toml
+          cargo build --manifest-path playground-wasm/Cargo.toml --release --target wasm32-unknown-unknown
+          cp playground-wasm/target/wasm32-unknown-unknown/release/veysh_playground.wasm website/public/veysh_playground.wasm
+          ls -lh website/public/veysh_playground.wasm
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: website/package-lock.json
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - run: npm ci
-      - run: npm run docs:build
+      - name: Install docs dependencies and build site
+        working-directory: website
+        run: |
+          npm ci
+          npm run docs:build
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: website/.vitepress/dist

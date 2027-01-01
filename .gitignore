@@ -1,4 +1,6 @@
 /target
+/playground-wasm/target
 /website/node_modules
 /website/.vitepress/dist
 /website/.vitepress/cache
+/website/public/veysh_playground.wasm

@@ -16,11 +16,11 @@ const columns = [
   {
     title: 'Learn Veysh',
     items: [
+      { label: 'Interactive Playground', href: '/playground' },
       { label: 'Course Overview', href: '/learn/' },
       { label: 'Lesson 1: First Command', href: '/learn/lesson-1' },
       { label: 'Lesson 4: Conditions & Loops', href: '/learn/lesson-4' },
       { label: 'Lesson 6: File Automation', href: '/learn/lesson-6' },
-      { label: 'Lesson 8: Workspace', href: '/learn/lesson-8' },
       { label: 'Capstone Project', href: '/learn/capstone' },
     ],
   },
