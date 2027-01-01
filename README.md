@@ -7,8 +7,16 @@
 <p align="center">
   <a href="https://github.com/kershell/veysh/actions/workflows/ci.yml"><img src="https://github.com/kershell/veysh/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/kershell/veysh/actions/workflows/security.yml"><img src="https://github.com/kershell/veysh/actions/workflows/security.yml/badge.svg" alt="Security"></a>
+  <a href="https://github.com/kershell/veysh/wiki"><img src="https://img.shields.io/badge/docs-Wiki-0969da.svg" alt="Documentation Wiki"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="https://github.com/kershell/veysh/releases/tag/v0.4.0-beta.1"><img src="https://img.shields.io/badge/release-v0.4.0--beta.1-orange.svg" alt="Pre-release: v0.4.0-beta.1"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kershell/veysh/wiki"><b>Documentation Wiki</b></a> ·
+  <a href="https://github.com/kershell/veysh/wiki/Learn-Veysh-Script"><b>Learn Veysh Script (Free Mini-Course)</b></a> ·
+  <a href="https://github.com/kershell/veysh/wiki/Installation"><b>Installation</b></a> ·
+  <a href="https://github.com/kershell/veysh/wiki/Complete-Command-Reference"><b>Command Reference</b></a>
 </p>
 
 **One shell. One workspace. Every OS.** A fast, secure, English-like native command language and universal workspace manager written in pure Rust (`#![forbid(unsafe_code)]`, zero external runtime crate dependencies) for Windows, Linux, macOS, and Termux — no WSL, virtual machines, or AI services required.
@@ -173,6 +181,8 @@ Everyone is welcome to contribute to Veysh!
 
 ## Documentation
 
+- **[GitHub Wiki](https://github.com/kershell/veysh/wiki)** — Complete 14-page documentation (Installation, Getting Started, Command Reference, Language Reference, Universal Workspace, Workflows, Migration Guide, Security, Performance, Architecture, Contributing, FAQ, Roadmap)
+- **[Learn Veysh Script](https://github.com/kershell/veysh/wiki/Learn-Veysh-Script)** — Free 8-lesson mini-course + cross-platform capstone project
 - [docs/language.md](docs/language.md) — Language & `veysh.toml` manifest reference
 - [docs/security.md](docs/security.md) — Security CI pipeline, pinned tool versions & audit details
 - [benchmarks/RESULTS.md](benchmarks/RESULTS.md) — Reproducible benchmark results
