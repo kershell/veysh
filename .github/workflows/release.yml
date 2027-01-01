@@ -63,7 +63,7 @@ jobs:
       - name: Build release binary (Unix)
         if: runner.os != 'Windows'
         env:
-          CARGO_TARGET_AARCH64_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
         run: |
           cargo build --release --locked --target "$TARGET"
           VERSION=$(grep -m1 '^version = ' Cargo.toml | sed 's/version = "\(.*\)"/\1/')
