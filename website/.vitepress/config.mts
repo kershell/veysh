@@ -1,4 +1,12 @@
 import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { resolve, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+const veyGrammar = JSON.parse(
+  readFileSync(resolve(__dirname, 'theme/vey.tmLanguage.json'), 'utf-8')
+)
 
 export default defineConfig({
   title: 'Veysh',
@@ -27,6 +35,7 @@ export default defineConfig({
 
   markdown: {
     lineNumbers: false,
+    languages: [veyGrammar],
     theme: {
       light: 'github-light',
       dark: 'github-dark-dimmed',
@@ -34,8 +43,12 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: { src: '/assets/veysh-symbol.png', alt: 'Veysh' },
-    siteTitle: 'Veysh',
+    logo: {
+      light: '/assets/veysh-wordmark.png',
+      dark: '/assets/veysh-wordmark-dark.png',
+      alt: 'Veysh',
+    },
+    siteTitle: false,
 
     nav: [
       {

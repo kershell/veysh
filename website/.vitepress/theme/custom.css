@@ -104,6 +104,21 @@ body {
   font-weight: 700;
 }
 
+.VPNavBarTitle .logo {
+  height: 32px;
+  width: auto;
+  max-width: 144px;
+  margin-right: 0;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .VPNavBarTitle .logo {
+    height: 28px;
+    max-width: 120px;
+  }
+}
+
 .VPNavBarMenuLink,
 .VPNavBarMenuGroup .button,
 .VPNavBarMenuGroup .text {
@@ -499,6 +514,17 @@ body {
 .veysh-footer-inner {
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.veysh-footer-wordmark {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.veysh-footer-wordmark img {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .veysh-footer-grid {

@@ -53,6 +53,22 @@ const columns = [
 <template>
   <footer class="veysh-footer">
     <div class="veysh-footer-inner">
+      <a class="veysh-footer-wordmark" :href="withBase('/')" aria-label="Veysh home">
+        <img
+          class="veysh-logo-light"
+          :src="withBase('/assets/veysh-wordmark.png')"
+          alt="Veysh"
+          width="150"
+          height="50"
+        />
+        <img
+          class="veysh-logo-dark"
+          :src="withBase('/assets/veysh-wordmark-dark.png')"
+          alt="Veysh"
+          width="150"
+          height="50"
+        />
+      </a>
       <div class="veysh-footer-grid">
         <div v-for="col in columns" :key="col.title" class="veysh-footer-col">
           <h3 class="veysh-footer-heading">{{ col.title }}</h3>

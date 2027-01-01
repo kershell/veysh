@@ -15,7 +15,7 @@ Automate files, directories, literal search/replace, SHA-256 verification, and p
 
 ## Examples
 
-```text
+```vey
 # Create workspace folders and files safely
 create folder demo_lab
 create file demo_lab/notes.txt with "hello veysh"
@@ -47,7 +47,7 @@ remove file demo_lab/archive.txt
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 create folder scratch_ex
 create file scratch_ex/a.txt with "alpha"
 copy scratch_ex/a.txt to scratch_ex/b.txt

@@ -78,7 +78,7 @@ Editing even a single byte of `veysh.toml` changes its SHA-256 digest and **auto
 
 ## 4. Using Workspace Checks Inside Scripts
 
-```text
+```vey
 if tool "git" meets ">=2.20"
     say "Git version OK"
 end

@@ -24,7 +24,7 @@ Veysh `v0.4.0-beta.1` is parsed by a dedicated lexer (`src/lexer.rs`) and recurs
 | `list` | `["a", "b", "c"]` | Zero-indexed; supports negative indexing (`items[-1]`) |
 | `null` | `null` (`none`) | Returned by functions without `return EXPR` |
 
-```text
+```vey
 set name to "Veysh"
 set count to 10 + 2 * 3
 set items to ["alpha", "beta"]
@@ -68,7 +68,7 @@ print items[0], items[-1], length of items, type of count
 
 ## 5. Conditions & Existence Predicates
 
-```text
+```vey
 if tool "git" meets ">=2.0"
     say "Git is ready on $os ($arch)"
 elif file "README.md" exists
@@ -90,7 +90,7 @@ Supported predicates:
 
 ## 6. Loops
 
-```text
+```vey
 # Range loop (inclusive)
 for i in 1 to 5
     if i == 3
@@ -118,7 +118,7 @@ end
 
 ## 7. Functions, Modules & Script Arguments
 
-```text
+```vey
 fn greet(person)
     return "Hello, " + person + "!"
 end
@@ -136,7 +136,7 @@ load "examples/helpers.vey"
 
 ## 8. Pipelines & Capturing Output
 
-```text
+```vey
 list files | where ends with ".rs" | sort
 read app.log | search -i "error" | unique | head 10
 show running processes | search "veysh"

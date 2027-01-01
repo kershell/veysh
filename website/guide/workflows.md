@@ -39,7 +39,7 @@ Run `veysh task check --preview` to verify execution order, then `veysh trust` a
 
 ## 2. Python Project Setup Script (`setup_py.vey`)
 
-```text
+```vey
 if tool "python3" meets ">=3.11"
     say "Python 3.11+ is installed on $os ($arch)"
 elif python is missing
@@ -59,7 +59,7 @@ list files | where ends with ".py" | sort
 
 ## 3. Node.js Repository Hygiene
 
-```text
+```vey
 check tool git ">=2.20"
 if folder "node_modules" exists
     show disk usage node_modules
@@ -83,7 +83,7 @@ commands = ["run npm test"]
 
 ## 4. Git Inspection with Safe Pipelines
 
-```text
+```vey
 run git status --short
 run git log --oneline | head 10
 search "FIXME" in src
@@ -95,7 +95,7 @@ Notice there is no shell string: `run git log --oneline` passes exact argv token
 
 ## 5. Safe File Cleanup & Backup Automation
 
-```text
+```vey
 # 1. Create a dated backup archive (never overwrites)
 compress src to src-backup.tar.gz --preview
 compress src to src-backup.tar.gz

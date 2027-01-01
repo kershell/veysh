@@ -16,7 +16,7 @@ Control script flow with `if`/`elif`/`else`/`end`, system/file existence predica
 
 ## Examples
 
-```text
+```vey
 set score to 85
 if score >= 90
     print "Grade: A"
@@ -61,7 +61,7 @@ countdown: 1
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 for i in 1 to 4
     if i % 2 == 0
         print i, "even"

@@ -17,7 +17,7 @@ Encapsulate reusable logic in functions with `fn`/`return`, organize helpers int
 
 ### `helpers.vey`
 
-```text
+```vey
 fn banner_line(label)
     return "=== " + upper label + " ==="
 end
@@ -25,7 +25,7 @@ end
 
 ### `main.vey`
 
-```text
+```vey
 load "helpers.vey"
 
 fn double(n)
@@ -60,7 +60,7 @@ args count: 2
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 # math_helpers.vey
 fn square(x)
     return x * x

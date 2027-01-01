@@ -25,7 +25,7 @@ Build and automate a portable `starter-kit` project workspace that initializes i
 
 ### `scripts/helpers.vey`
 
-```text
+```vey
 fn section(title)
     return "--- " + upper title + " ---"
 end
@@ -33,7 +33,7 @@ end
 
 ### `scripts/report.vey`
 
-```text
+```vey
 load "scripts/helpers.vey"
 
 print section("workspace report")

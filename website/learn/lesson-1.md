@@ -16,7 +16,7 @@ Launch Veysh, run commands interactively and as a `.vey` script, and understand 
 
 ## Examples
 
-```text
+```vey
 # hello.vey
 say Hello from Veysh!
 print "2 + 3 =", 2 + 3
@@ -48,7 +48,7 @@ Running on android (aarch64)
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 # greet.vey
 say Welcome to Veysh!
 print 10 * 4

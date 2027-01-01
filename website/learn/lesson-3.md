@@ -17,7 +17,7 @@ Write accurate arithmetic, comparison, boolean, and string-matching expressions 
 
 ## Examples
 
-```text
+```vey
 set a to 20
 set b to 6
 print a + b, a - b, a * b, a / b, a % b
@@ -46,7 +46,7 @@ true
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 print 47 % 5
 set doc to "README.md"
 print (doc ends with ".md") and not (doc starts with "temp")

@@ -16,7 +16,7 @@ Filter and transform text with portable pipelines, invoke native binaries safely
 
 ## Examples
 
-```text
+```vey
 # Environment variables
 set env COURSE_MODE to "practice"
 print env "COURSE_MODE"
@@ -64,7 +64,7 @@ git version 2.56.1
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 list files | where ends with ".md" | sort
 read README.md | count lines
 set env GREETING to "hi"

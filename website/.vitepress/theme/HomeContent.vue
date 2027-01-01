@@ -5,9 +5,16 @@ import { withBase } from 'vitepress'
 <template>
   <div class="veysh-home-wrap">
     <img
-      class="veysh-wordmark-banner"
+      class="veysh-wordmark-banner veysh-logo-light"
       :src="withBase('/assets/veysh-wordmark.png')"
-      alt="Veysh — One shell. Every OS."
+      alt="Veysh: One shell. Every OS."
+      width="560"
+      height="187"
+    />
+    <img
+      class="veysh-wordmark-banner veysh-logo-dark"
+      :src="withBase('/assets/veysh-wordmark-dark.png')"
+      alt="Veysh: One shell. Every OS."
       width="560"
       height="187"
     />

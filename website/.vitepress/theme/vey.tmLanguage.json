@@ -1,0 +1,84 @@
+{
+  "name": "vey",
+  "scopeName": "source.vey",
+  "aliases": ["veysh"],
+  "fileTypes": ["vey"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#flags" },
+    { "include": "#keywords" },
+    { "include": "#builtins" },
+    { "include": "#booleans" },
+    { "include": "#numbers" },
+    { "include": "#variables" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.vey", "match": "(?<=^|\\s)#.*$" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.vey",
+          "begin": "'",
+          "end": "'",
+          "patterns": [{ "name": "constant.character.escape.vey", "match": "''" }]
+        },
+        {
+          "name": "string.quoted.double.vey",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.vey", "match": "\"\"|\\$\\$" },
+            { "name": "variable.other.interpolated.vey", "match": "\\$\\{[A-Za-z_][A-Za-z0-9_]*\\}|\\$[A-Za-z_][A-Za-z0-9_]*" }
+          ]
+        }
+      ]
+    },
+    "flags": {
+      "patterns": [
+        { "name": "entity.other.attribute-name.vey", "match": "(?<=\\s)--?[A-Za-z][A-Za-z0-9-]*" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.vey",
+          "match": "\\b(set|to|if|elif|else|end|for|in|while|fn|return|break|continue|load|source|and|or|not|is|equals|contains|starts|ends|with|meets|exists|missing|installed|length|type|of|by|where|into)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.vey",
+          "match": "\\b(say|echo|print|append|read|cat|write|create|folder|file|files|folders|copy|cp|move|mv|rename|remove|rm|find|search|grep|replace|compress|extract|download|hash|install|uninstall|update|packages|package|list|installed|registry|info|version|doctor|setup|init|trust|untrust|tasks|task|check|tool|run|env|unset|path|join|parent|name|stem|ext|normalize|abs|which|show|disk|usage|du|memory|free|running|processes|ps|sort|reverse|unique|uniq|count|wc|head|tail|upper|lower|trim|split|banner|welcome|help|exit|quit|history|vars|functions)\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        { "name": "constant.language.vey", "match": "\\b(true|false|yes|no|null|none|ARGS)\\b" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.vey", "match": "\\b[0-9]+\\b" }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        { "name": "variable.other.vey", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.vey", "match": "\\||==|!=|<=|>=|<|>|\\+|-|\\*|/|%|&&|\\|\\|" }
+      ]
+    }
+  }
+}

@@ -17,7 +17,7 @@ Veysh has five types: `string`, `integer`, `boolean` (`true`/`false`), `list`, a
 
 ## Examples
 
-```text
+```vey
 set name to "Veysh"
 set version to 4
 set active to true
@@ -50,7 +50,7 @@ integer boolean null
 <details>
 <summary>Show Solutions</summary>
 
-```text
+```vey
 set learner to "Alex"
 set year to 2027
 print "Hi $learner, year $year"
